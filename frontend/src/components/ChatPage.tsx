@@ -272,6 +272,10 @@ export function ChatBox() {
                     m.role === 'user'
                       ? 'bg-indigo-600 text-white rounded-tr-sm prose-invert'
                       : 'bg-gray-800 text-gray-100 rounded-tl-sm border border-gray-700'
+                  } ${
+                    m.role === 'bot' && m.text.length > 500 
+                      ? 'max-h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-800' 
+                      : ''
                   }`}
                   dangerouslySetInnerHTML={{ __html: m.role === 'bot' ? convertMarkdownToHtml(m.text) : convertMarkdownToHtml(escapeHtml(m.text)) }}
                 />
@@ -284,7 +288,7 @@ export function ChatBox() {
             {isThinking && (
               <div className="flex items-center gap-2 text-gray-400">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                AI is typing...
+                AI is Thinking...
               </div>
             )}
 
